@@ -29,3 +29,7 @@ node_modules/
 Thumbs.db
 .DS_Store
 /nikke/raw/
+
+# server.py 的运行日志
+server.log
+server.lock

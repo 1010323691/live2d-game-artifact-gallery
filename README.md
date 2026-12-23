@@ -10,11 +10,14 @@
 
 ## 快速开始
 
-有本地资源时，只需 Python 3。在**仓库根目录**启动静态服务器：
+有本地资源时，只需 Python 3。Windows 下双击仓库根目录的 `start_server.bat` 启动（后台运行并打开浏览器），双击 `stop_server.bat` 停止。其他系统：
 
 ```bash
-python -m http.server 8000 --bind 127.0.0.1
+python server.py start   # 后台启动
+python server.py stop    # 停止
 ```
+
+服务只监听 `127.0.0.1`，超过 60 分钟没有请求会自动关闭（页面一直开着但没有操作也算），关闭后重新启动即可。可用 `--idle-minutes`、`--port`、`--no-browser` 调整，日志在 `server.log`。端口被其他程序占用时会自动往后换一个（以启动时打印的地址为准）；本服务已在运行或正在启动时，直接打开页面，不重复启动。
 
 打开 [画廊首页](http://127.0.0.1:8000/)，或直接进入 [碧蓝航线](http://127.0.0.1:8000/azur_lane/viewer/)、[NIKKE](http://127.0.0.1:8000/nikke/viewer/)、[蓝色星原：旅谣](http://127.0.0.1:8000/azur_promilia/viewer/)。不要直接双击 HTML：查看器需要通过 HTTP 读取本地清单和资源。
 
@@ -48,7 +51,7 @@ python azur_lane/scripts/update.py --skip-meta # 跳过社区元数据更新
 
 当前记录：
 
-- **立绘**：6301 张（按皮肤分组，3254 个皮肤组）
+- **立绘**：6300 张（按皮肤分组，3253 个皮肤组）
 - **Live2D**：276 个模型，支持动作选择、平移、缩放和视线跟随。
 - **角色图鉴**：915 名角色（按游戏图鉴顺序与分类/筛选），点击台词播放官方语音并触发对应 Live2D 动作。语音转码需 `ffmpeg`，全量约 2 GB；`--skip-voice` 可跳过。
 - 列表卡片读 `azur_lane/data/thumbs/` 下的 WebP 缩略图（更新时自动生成，也可单独运行 `python azur_lane/scripts/gen_thumbs.py`）；缺缩略图时回落原图。
